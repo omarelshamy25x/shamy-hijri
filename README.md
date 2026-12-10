@@ -97,6 +97,22 @@ python -m shamy_hijri --version             # -> installed version
 
 Invalid or out-of-range dates print an error message to stderr and exit with status 1.
 
+### JSON output
+
+Add `--json` to print one JSON object per line instead of text. Every path prints the same two keys, `hijri` and `gregorian`, as ISO 8601 strings:
+
+```bash
+$ python -m shamy_hijri --json 1445-09-01
+{"hijri": "1445-09-01", "gregorian": "2024-03-11"}
+$ python -m shamy_hijri --json --gregorian 2024-03-11
+{"hijri": "1445-09-01", "gregorian": "2024-03-11"}
+$ python -m shamy_hijri --json 1445-09-01 1445-10-01
+{"hijri": "1445-09-01", "gregorian": "2024-03-11"}
+{"hijri": "1445-10-01", "gregorian": "2024-04-10"}
+```
+
+`--json --today` prints today's date with the same two keys. Every date you pass gets its own line. The text output above is unchanged, and an invalid date still prints its error to stderr and exits with status 1.
+
 ## Examples
 
 Runnable scripts live in [`examples/`](examples/):

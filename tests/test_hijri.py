@@ -877,3 +877,32 @@ def test_cli_prints_nothing_when_one_argument_fails(argv, capsys):
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err.startswith("error: ")
+
+
+def test_readme_json_examples_match_the_cli(capsys):
+    # A reader copies the JSON section from the README, so run every command it
+    # shows and compare the printed lines; the docs cannot drift from the CLI (#101).
+    import pathlib
+
+    from shamy_hijri.__main__ import main
+
+    readme = (pathlib.Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
+    assert "### JSON output" in readme
+    section = readme.split("### JSON output", 1)[1].split("## Examples", 1)[0]
+    block = section.split("```bash", 1)[1].split("```", 1)[0]
+
+    cases, expected = [], []
+    for line in block.strip("\n").splitlines():
+        if line.startswith("$ python -m shamy_hijri"):
+            cases.append(line[len("$ python -m "):].split())
+            expected.append([])
+        elif line.strip():
+            expected[-1].append(line)
+
+    assert len(cases) == 3
+    for argv, want in zip(cases, expected):
+        assert argv[0] == "shamy_hijri" and "--json" in argv, argv
+        assert main(argv[1:]) == 0
+        captured = capsys.readouterr()
+        assert captured.err == ""
+        assert captured.out.splitlines() == want, argv
