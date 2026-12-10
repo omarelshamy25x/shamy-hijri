@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "shamy-hijri"
-version = "0.1.3"
+version = "0.1.4"
 description = "Umm al-Qura (Hijri) date conversion, dependency-free. By Omar Elshamy."
 readme = "README.md"
 license = "MIT"
@@ -13,16 +13,32 @@ authors = [{ name = "Omar Elshamy" }]
 requires-python = ">=3.8"
 keywords = ["hijri", "umm al-qura", "islamic calendar", "arabic", "dates"]
 classifiers = [
-    "Programming Language :: Python :: 3",
-    "Operating System :: OS Independent",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
     "Natural Language :: Arabic",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3 :: Only",
     "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+    "Environment :: Console",
 ]
 
 [project.urls]
 Homepage = "https://github.com/omarelshamy25x/shamy-hijri"
+Documentation = "https://omarelshamy25x.github.io/shamy/"
 Source = "https://github.com/omarelshamy25x/shamy-hijri"
+Changelog = "https://github.com/omarelshamy25x/shamy-hijri/blob/main/CHANGELOG.md"
+Issues = "https://github.com/omarelshamy25x/shamy-hijri/issues"
 PyPI = "https://pypi.org/project/shamy-hijri/"
+
 
 [dependency-groups]
 dev = ["pytest>=7", "hijri-converter>=2.3", "mypy>=1.14"]

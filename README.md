@@ -173,6 +173,22 @@ Local moon sighting can differ by a day. Regenerate the table with
 - Umm al-Qura is an administrative calendar. Actual moon sighting in a given country can differ by a day, so treat this as the Saudi civil calendar, not as a religious ruling.
 - The month table is derived from the MIT-licensed [hijridate](https://github.com/dralshehri/hijridate) project (formerly hijri-converter), whose data is compiled from the officially published Umm al-Qura calendars. It is not an independent source, and the test suite's comparison with hijridate only checks that this library reads the table correctly.
 
+## How it compares
+
+[hijridate](https://github.com/dralshehri/hijridate) is the reference implementation of Umm al-Qura
+conversion in Python, and the table in this library is derived from it, so the dates agree by
+construction. `benchmarks/compare.py` measures the conversion both ways:
+
+| task | shamy-hijri | hijridate | ratio |
+| --- | ---: | ---: | ---: |
+| Gregorian to Hijri | 396,000/s | 378,000/s | 1.05x |
+
+Measured on a shared container on 2026-12-10; rerun the script for your own machine. The two are
+within noise of each other. What this adds is a single `HijriDate` type that carries both
+calendars and compares, sorts and shifts, Arabic and English names in one call, a JSON CLI, and a
+wheel with the table inside it instead of a data file. What it does not add is an independent
+calendar: if the table is wrong, both libraries are wrong the same way.
+
 ## Development
 
 The project is managed with [uv](https://docs.astral.sh/uv/).

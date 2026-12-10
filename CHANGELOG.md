@@ -3,7 +3,15 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.4] - 2026-12-10
+
+### Added
+- `benchmarks/compare.py` measures the conversion against hijridate, and the README section
+  "How it compares" reports what it printed.
+### Packaging
+- The PyPI page now carries the full trove classifiers (development status, Python 3.8 to 3.13,
+  `Typing :: Typed`, Arabic, text processing), a PEP 639 `MIT` license expression, and
+  Documentation, Changelog and Issues links, so the sidebar and the links are no longer empty.
 
 ### Fixed
 - `to_gregorian()` and `HijriDate()` raise `TypeError` naming the field and the type it got (`to_gregorian() day must be an int, got str`) instead of reporting a wrong type as an invalid date. Out-of-range years, months and days still raise `ValueError` (#108).
