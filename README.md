@@ -4,7 +4,8 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/shamy-hijri.svg)](https://pypi.org/project/shamy-hijri/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![tests](https://github.com/omarelshamy25x/shamy-hijri/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamy25x/shamy-hijri/actions/workflows/tests.yml)
-[![docs](https://img.shields.io/badge/docs-shamy%20hub-d7613c)](https://omarelshamy25x.github.io/shamy/)
+[![API reference](https://img.shields.io/badge/docs-API%20reference-d7613c)](https://omarelshamy25x.github.io/shamy-hijri/)
+[![family hub](https://img.shields.io/badge/docs-family%20hub-555)](https://omarelshamy25x.github.io/shamy/)
 
 Umm al-Qura (Hijri) to Gregorian date conversion in pure Python. No dependencies, no data files, no network.
 
