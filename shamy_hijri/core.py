@@ -69,15 +69,26 @@ def is_valid(year: int, month: int, day: int) -> bool:
         return False
 
 
+def _check_field_types(caller: str, year, month, day) -> None:
+    """Raise TypeError naming the first field that is not an int (bool does not count)."""
+    for name, value in (("year", year), ("month", month), ("day", day)):
+        if type(value) is not int:
+            raise TypeError(f"{caller} {name} must be an int, got {type(value).__name__}")
+
+
 @dataclass(frozen=True, order=True)
 class HijriDate:
-    """Immutable Umm al-Qura Hijri date, validated on construction; raises ValueError for invalid or unsupported dates."""
+    """Immutable Umm al-Qura Hijri date, validated on construction.
+
+    Raises TypeError when a field is not an int, and ValueError for invalid or unsupported dates.
+    """
 
     year: int
     month: int
     day: int
 
     def __post_init__(self):
+        _check_field_types("HijriDate()", self.year, self.month, self.day)
         if not is_valid(self.year, self.month, self.day):
             raise ValueError(f"Invalid or unsupported Hijri date: {self.year}-{self.month}-{self.day}")
 
@@ -199,7 +210,11 @@ class HijriDate:
 
 
 def to_gregorian(year: int, month: int, day: int) -> _dt.date:
-    """Convert a Hijri date to datetime.date and raise ValueError for invalid or unsupported dates."""
+    """Convert a Hijri date to datetime.date.
+
+    Raises TypeError when a field is not an int, and ValueError for invalid or unsupported dates.
+    """
+    _check_field_types("to_gregorian()", year, month, day)
     if not is_valid(year, month, day):
         raise ValueError(f"Invalid or unsupported Hijri date: {year}-{month}-{day}")
     return _dt.date.fromordinal(_STARTS[_month_index(year, month)] + day - 1)
