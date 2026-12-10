@@ -171,8 +171,44 @@ def test_is_valid_returns_false_for_non_int_args(args):
 
 @pytest.mark.parametrize("day", [1.0, 1.5])
 def test_float_day_rejected(day):
-    with pytest.raises(ValueError, match="Invalid or unsupported Hijri date"):
+    with pytest.raises(TypeError, match=r"^HijriDate\(\) day must be an int, got float$"):
         HijriDate(1445, 9, day)
+
+
+_FIELDS = ("year", "month", "day")
+_WRONG_TYPES = [("1", "str"), (1.0, "float"), (True, "bool"), (None, "NoneType")]
+
+
+@pytest.mark.parametrize("field", _FIELDS)
+@pytest.mark.parametrize("value, type_name", _WRONG_TYPES)
+def test_to_gregorian_names_the_wrong_type(field, value, type_name):
+    args = dict(year=1445, month=9, day=1)
+    args[field] = value
+    with pytest.raises(TypeError, match=rf"^to_gregorian\(\) {field} must be an int, got {type_name}$"):
+        to_gregorian(**args)
+
+
+@pytest.mark.parametrize("field", _FIELDS)
+@pytest.mark.parametrize("value, type_name", _WRONG_TYPES)
+def test_hijri_date_names_the_wrong_type_like_to_gregorian(field, value, type_name):
+    args = dict(year=1445, month=9, day=1)
+    args[field] = value
+    with pytest.raises(TypeError, match=rf"^HijriDate\(\) {field} must be an int, got {type_name}$"):
+        HijriDate(**args)
+
+
+@pytest.mark.parametrize("args", [
+    (1, 1, 1),        # year before the table
+    (1445, 13, 1),    # month outside 1-12
+    (1445, 0, 1),
+    (1445, 9, 0),
+    (1445, 9, 31),    # past the end of the month
+])
+def test_out_of_range_dates_still_raise_value_error(args):
+    with pytest.raises(ValueError, match="Invalid or unsupported Hijri date"):
+        to_gregorian(*args)
+    with pytest.raises(ValueError, match="Invalid or unsupported Hijri date"):
+        HijriDate(*args)
 
 
 def test_int_day_still_builds_and_converts():
