@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this library in work you publish, cite it with the metadata below."
+title: shamy-hijri
+type: software
+authors:
+  - family-names: Elshamy
+    given-names: Omar
+    website: "https://github.com/omarelshamy25x"
+repository-code: "https://github.com/omarelshamy25x/shamy-hijri"
+url: "https://pypi.org/project/shamy-hijri/"
+license: MIT
+abstract: "Umm al-Qura Hijri to Gregorian date conversion and back, 1343-1500 AH, with Arabic and English month names. Pure Python, no dependencies."
+keywords:
+  - arabic
+  - hijri
+  - umm al-qura
+  - calendar
+  - dates
