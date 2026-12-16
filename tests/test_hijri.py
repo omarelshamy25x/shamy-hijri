@@ -828,6 +828,19 @@ def test_cli_version(capsys):
     assert captured.err == ""
 
 
+def test_the_module_runs_as_a_script():
+    """The README documents `python -m shamy_hijri`, so run it that way, not just main()."""
+    import subprocess
+    import sys
+
+    from shamy_hijri import __version__
+
+    res = subprocess.run([sys.executable, "-m", "shamy_hijri", "--version"],
+                         capture_output=True, text=True)
+    assert res.returncode == 0
+    assert res.stdout.strip() == f"python -m shamy_hijri {__version__}"
+
+
 @pytest.mark.parametrize(
     "argv,expected",
     [

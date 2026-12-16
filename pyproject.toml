@@ -42,12 +42,22 @@ PyPI = "https://pypi.org/project/shamy-hijri/"
 
 
 [dependency-groups]
-dev = ["pytest>=7", "hijri-converter>=2.3", "mypy>=1.14"]
+dev = ["pytest>=7", "pytest-cov>=5", "hijri-converter>=2.3", "mypy>=1.14"]
 
 [tool.uv.build-backend]
 # The package lives at the repository root rather than under src/.
 module-root = ""
 module-name = "shamy_hijri"
+
+[tool.coverage.run]
+# Only the package counts; the tests are the instrument, not the subject.
+source = ["shamy_hijri"]
+# One CLI test runs the module as a script, so the coverage has to follow subprocesses. That
+# works on Linux and macOS, which is why the gate has its own Linux job in CI.
+patch = ["subprocess"]
+
+[tool.coverage.report]
+fail_under = 98
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

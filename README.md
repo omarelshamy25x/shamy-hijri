@@ -202,8 +202,11 @@ uv run pytest -q
 ```
 
 `uv sync` creates `.venv`, installs the package in editable mode and adds the test
-dependencies (`pytest` and `hijri-converter`) at the versions pinned in `uv.lock`.
-`uv build` produces the sdist and wheel.
+dependencies (`pytest`, `pytest-cov` and `hijri-converter`) at the versions pinned in
+`uv.lock`. `uv build` produces the sdist and wheel.
+
+The suite covers every line of the package, the command line included, and
+`uv run pytest --cov` enforces that: it fails under 98%.
 
 The test suite walks every day in the supported range, so it takes a few seconds.
 
