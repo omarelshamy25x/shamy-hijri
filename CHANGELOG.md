@@ -3,6 +3,17 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.5] - 2026-12-19
+
+### Changed
+
+- The PyPI page now links this package's own API reference as Documentation
+  (https://omarelshamy25x.github.io/shamy-hijri/) and keeps the family hub under its own link.
+  Until this release the Documentation link still pointed at the hub, which is the one of the four
+  libraries whose page did that.
+- The suite now runs the module as a script, so `python -m shamy_hijri` is exercised rather than
+  assumed, and a coverage gate fails the build under 98% (the package is at 100% of lines).
+
 ## [0.1.4] - 2026-12-10
 
 ### Added
