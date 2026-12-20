@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Packaging
+
+- The sdist now carries the tests, the benchmark and its data, the changelog, CONTRIBUTING
+  and CITATION.cff, so a reader who builds from source can run the suite and read what
+  changed. This needs the next release to reach PyPI; it is written here so it cannot be
+  missed when that release is cut.
+
 ## [0.1.5] - 2026-12-19
 
 ### Changed
