@@ -828,6 +828,15 @@ def test_cli_version(capsys):
     assert captured.err == ""
 
 
+def test_the_docstring_examples_run():
+    """The package docstring is the API reference's front page; its examples have to run."""
+    import doctest
+
+    import shamy_hijri
+
+    assert doctest.testmod(shamy_hijri).failed == 0
+
+
 def test_the_module_runs_as_a_script():
     """The README documents `python -m shamy_hijri`, so run it that way, not just main()."""
     import subprocess
