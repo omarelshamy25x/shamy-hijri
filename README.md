@@ -184,7 +184,8 @@ construction. `benchmarks/compare.py` measures the conversion both ways:
 | --- | ---: | ---: | ---: |
 | Gregorian to Hijri | 396,000/s | 378,000/s | 1.05x |
 
-Measured on a shared container on 2026-12-10; rerun the script for your own machine. The two are
+Measured on a shared container on 2026-12-10; rerun the script for your own machine, and it prints
+the version of hijridate it measured against. The two are
 within noise of each other. What this adds is a single `HijriDate` type that carries both
 calendars and compares, sorts and shifts, Arabic and English names in one call, a JSON CLI, and a
 wheel with the table inside it instead of a data file. What it does not add is an independent

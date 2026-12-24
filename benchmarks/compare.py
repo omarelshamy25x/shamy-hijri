@@ -10,6 +10,7 @@ Each number is dates per second: the best of five runs over 2,000 dates spread o
 import datetime
 import sys
 import time
+from importlib.metadata import version
 
 import hijridate
 
@@ -34,6 +35,7 @@ def main():
     print("| task | shamy-hijri | hijridate | ratio |")
     print("| --- | ---: | ---: | ---: |")
     print(f"| Gregorian to Hijri | {ours:,.0f}/s | {theirs:,.0f}/s | {ours / theirs:.2f}x |")
+    print("\nMeasured against hijridate %s." % version("hijridate"))
 
 
 if __name__ == "__main__":
