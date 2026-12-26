@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import json
+import os
 import re
 import sys
 from typing import NoReturn, Optional, Sequence
@@ -12,6 +13,14 @@ from . import __version__
 from .core import HijriDate, to_hijri
 
 _ISO_DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def _prog() -> str:
+    """Name the command the way it was invoked: the console script, or `python -m`."""
+    argv0 = os.path.basename(sys.argv[0] or "")
+    if argv0 in {"", "__main__.py"} or argv0.startswith("python"):
+        return "python -m shamy_hijri"
+    return argv0
 
 
 class _Parser(argparse.ArgumentParser):
@@ -33,10 +42,10 @@ def _json_line(hijri: HijriDate, gregorian: _dt.date) -> str:
     return json.dumps({"hijri": hijri.isoformat(), "gregorian": gregorian.isoformat()})
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def main(argv: Optional[Sequence[str]] = None, prog: Optional[str] = None) -> int:
     """Run the shamy-hijri CLI and return a process exit code."""
     parser = _Parser(
-        prog="python -m shamy_hijri",
+        prog=prog or _prog(),
         description="Convert Umm al-Qura Hijri and Gregorian dates.",
         allow_abbrev=False,
     )

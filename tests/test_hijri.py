@@ -820,12 +820,67 @@ def test_cli_version(capsys):
     from shamy_hijri.__main__ import main
 
     with pytest.raises(SystemExit) as exc:
-        main(["--version"])
+        main(["--version"], prog="python -m shamy_hijri")
 
     assert exc.value.code == 0
     captured = capsys.readouterr()
     assert captured.out == f"python -m shamy_hijri {__version__}\n"
     assert captured.err == ""
+
+    # The installed console script names itself, so usage and --version match what was typed.
+    with pytest.raises(SystemExit):
+        main(["--version"], prog="shamy-hijri")
+    assert capsys.readouterr().out == f"shamy-hijri {__version__}\n"
+
+
+def test_the_installed_console_script_runs():
+    """The script pyproject declares has to exist after an install and answer to its own name."""
+    import pathlib
+    import subprocess
+    import sys
+
+    from shamy_hijri import __version__
+
+    bindir = pathlib.Path(sys.executable).parent
+    script = next((p for p in (bindir / "shamy-hijri", bindir / "shamy-hijri.exe") if p.exists()), None)
+    if script is None:
+        pytest.skip("the package is not installed here, so there is no console script to run")
+
+    version = subprocess.run([str(script), "--version"], capture_output=True, text=True)
+    assert version.returncode == 0
+    assert version.stdout.strip() == f"shamy-hijri {__version__}"
+
+    convert = subprocess.run([str(script), "1445-09-01"], capture_output=True, text=True)
+    assert convert.returncode == 0
+    assert convert.stdout == "2024-03-11\n"
+
+
+@pytest.mark.parametrize(
+    "argv0,expected",
+    [
+        ("/usr/local/bin/shamy-hijri", "shamy-hijri"),
+        ("/usr/local/bin/python3.12", "python -m shamy_hijri"),
+        ("/usr/lib/python3.12/shamy_hijri/__main__.py", "python -m shamy_hijri"),
+        ("", "python -m shamy_hijri"),
+    ],
+)
+def test_cli_names_itself_the_way_it_was_invoked(argv0, expected, monkeypatch):
+    from shamy_hijri.__main__ import _prog
+
+    monkeypatch.setattr("sys.argv", [argv0])
+    assert _prog() == expected
+
+
+def test_the_console_script_is_declared():
+    """`pip install shamy-hijri` has to put a `shamy-hijri` command on the path."""
+    import pathlib
+    import re
+
+    from shamy_hijri.__main__ import main
+
+    pyproject = (pathlib.Path(__file__).resolve().parent.parent / "pyproject.toml").read_text(encoding="utf-8")
+    assert re.search(r'^shamy-hijri = "shamy_hijri\.__main__:main"$', pyproject, re.MULTILINE)
+    assert callable(main)
 
 
 def test_the_docstring_examples_run():
@@ -915,15 +970,15 @@ def test_readme_json_examples_match_the_cli(capsys):
 
     cases, expected = [], []
     for line in block.strip("\n").splitlines():
-        if line.startswith("$ python -m shamy_hijri"):
-            cases.append(line[len("$ python -m "):].split())
+        if line.startswith("$ shamy-hijri "):
+            cases.append(line[len("$ "):].split())
             expected.append([])
         elif line.strip():
             expected[-1].append(line)
 
     assert len(cases) == 3
     for argv, want in zip(cases, expected):
-        assert argv[0] == "shamy_hijri" and "--json" in argv, argv
+        assert argv[0] == "shamy-hijri" and "--json" in argv, argv
         assert main(argv[1:]) == 0
         captured = capsys.readouterr()
         assert captured.err == ""

@@ -5,12 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-26
+
+### Added
+
+- `pip install shamy-hijri` now puts a `shamy-hijri` command on the path, the way the rest of
+  the family already does, so a shell does not have to know the module name:
+  `shamy-hijri 1445-09-01`. `python -m shamy_hijri` still works and takes the same arguments.
+  The usage line and `--version` print the name the command was actually typed as.
+
 ### Packaging
 
-- The sdist now carries the tests, the benchmark and its data, the changelog, CONTRIBUTING
-  and CITATION.cff, so a reader who builds from source can run the suite and read what
-  changed. This needs the next release to reach PyPI; it is written here so it cannot be
-  missed when that release is cut.
+- The sdist now carries the tests, the benchmark, the examples the README points at, the
+  changelog, CONTRIBUTING and CITATION.cff, so a reader who builds from source can run the
+  suite, run the examples and read what changed.
 
 ## [0.1.5] - 2026-12-19
 
