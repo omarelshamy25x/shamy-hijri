@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Packaging
+
+- Tested on Python 3.14 and 3.15. Both are in the CI matrix and in the classifiers, so the
+  PyPI sidebar and the badge list stop claiming 3.13 is the newest version this runs on.
+  The suite passes on both unchanged.
+
 ## [0.1.6] - 2026-12-26
 
 ### Added

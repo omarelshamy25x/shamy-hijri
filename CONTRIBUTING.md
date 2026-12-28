@@ -9,7 +9,7 @@ keep that promise are welcome.
 1. **No dependencies.** Not runtime, not optional. `pyproject.toml` has no `dependencies`
    and it should stay that way. Test-only tools are fine: add them to the `dev` group in
    `[dependency-groups]` and commit the updated `uv.lock` (`uv lock`) with the change.
-2. **Python 3.8 or newer.** CI runs the suite on 3.8 through 3.13, so a change that only
+2. **Python 3.8 or newer.** CI runs the suite on 3.8 through 3.15, so a change that only
    works on 3.10+ will fail.
 3. **Tests come with the change.** Behaviour changes and new functions need a test in
    `tests/test_hijri.py`. A bug fix needs a test that fails before the fix.
