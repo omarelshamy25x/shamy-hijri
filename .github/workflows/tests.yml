@@ -32,6 +32,21 @@ jobs:
       - name: Tests with the coverage gate
         run: uv run --no-sync pytest -q --cov --cov-report=term-missing
 
+  windows:
+    # The command line runs in a subprocess, so the suite has to run where the paths and the
+    # console are different. Windows does not support the coverage gate, which stays on Linux.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.15"
+          enable-cache: true
+      - name: Install the package and test dependencies
+        run: uv sync --locked
+      - name: Run tests
+        run: uv run --no-sync pytest -q
+
   test:
     runs-on: ubuntu-22.04
     strategy:

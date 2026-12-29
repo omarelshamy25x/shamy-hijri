@@ -9,8 +9,9 @@ keep that promise are welcome.
 1. **No dependencies.** Not runtime, not optional. `pyproject.toml` has no `dependencies`
    and it should stay that way. Test-only tools are fine: add them to the `dev` group in
    `[dependency-groups]` and commit the updated `uv.lock` (`uv lock`) with the change.
-2. **Python 3.8 or newer.** CI runs the suite on 3.8 through 3.15, so a change that only
-   works on 3.10+ will fail.
+2. **Python 3.8 or newer, and Windows as well as Linux.** CI runs the suite on 3.8 through
+   3.15 on Ubuntu and on the current Python on Windows, so a change that only works on 3.10+
+   or only on a POSIX path will fail.
 3. **Tests come with the change.** Behaviour changes and new functions need a test in
    `tests/test_hijri.py`. A bug fix needs a test that fails before the fix.
 4. **The supported range is 1343-1500 AH, which is 1924-08-01 to 2077-11-16.** That is
