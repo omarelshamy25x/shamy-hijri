@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Tests
+
+- Every script in `examples/` is run by the suite now, so an example cannot rot while the README
+  points at it. They run in a temporary directory, so a script that writes a file leaves the
+  tree alone.
+
 ### Packaging
 
 - Tested on Python 3.14 and 3.15. Both are in the CI matrix and in the classifiers, so the
