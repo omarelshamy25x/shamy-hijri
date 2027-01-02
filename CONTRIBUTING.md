@@ -51,6 +51,11 @@ of the calendar. It catches transcription mistakes, so please keep it passing.
   published Umm al-Qura source.
 - Pull requests that only reformat files.
 
+## Claiming an issue
+
+Say so on the issue and wait for a reply before you start. One account can hold up to three claimed issues at a time: claim more and the first three
+stand, while the rest stay open for other people until those are done.
+
 ## Pull requests
 
 Keep them small and focused on one thing. Say what changed and why, link the issue it
